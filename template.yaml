@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: RoboAdvisorRequests
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: SessionId, AttributeType: S}
+        - {AttributeName: RequestedAt, AttributeType: S}
+      KeySchema:
+        - {AttributeName: SessionId, KeyType: HASH}
+        - {AttributeName: RequestedAt, KeyType: RANGE}
+  Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: RoboAdvisorFunction
+      CodeUri: backend/
+      Handler: handler.lambda_handler
+      Runtime: python3.11
+      MemorySize: 256
+      Timeout: 30
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Table
+          MODEL_ID: global.anthropic.claude-sonnet-4-6
+      Policies:
+        - Statement:
+            - {Effect: Allow, Action: 'dynamodb:PutItem', Resource: !GetAtt Table.Arn}
+            - {Effect: Allow, Action: 'comprehend:DetectSentiment', Resource: '*'}
+            - Effect: Allow
+              Action: 'bedrock:InvokeModel'
+              Resource:
+                - !Sub 'arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/global.anthropic.claude-sonnet-4-6'
+                - 'arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-4-6'
+                - 'arn:aws:bedrock:::foundation-model/anthropic.claude-sonnet-4-6'
+      Events:
+        Portfolio: {Type: Api, Properties: {Path: /portfolio, Method: post}}
+        Preflight: {Type: Api, Properties: {Path: /portfolio, Method: options}}
+        Performance: {Type: Api, Properties: {Path: /performance, Method: get}}
+        Health: {Type: Api, Properties: {Path: /health, Method: get}}
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'

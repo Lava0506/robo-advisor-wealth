@@ -1,0 +1,63 @@
+{
+ "openapi": "3.0.1",
+ "info": {
+  "title": "RoboAdvisorAPI",
+  "version": "1"
+ },
+ "paths": {
+  "/portfolio": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "x-amazon-apigateway-integration": {
+     "type": "aws_proxy",
+     "httpMethod": "POST",
+     "uri": "arn:aws:apigateway:REGION:lambda:path/2015-03-31/functions/LAMBDA_ARN/invocations"
+    }
+   },
+   "options": {
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "x-amazon-apigateway-integration": {
+     "type": "aws_proxy",
+     "httpMethod": "POST",
+     "uri": "arn:aws:apigateway:REGION:lambda:path/2015-03-31/functions/LAMBDA_ARN/invocations"
+    }
+   }
+  },
+  "/performance": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "x-amazon-apigateway-integration": {
+     "type": "aws_proxy",
+     "httpMethod": "POST",
+     "uri": "arn:aws:apigateway:REGION:lambda:path/2015-03-31/functions/LAMBDA_ARN/invocations"
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "x-amazon-apigateway-integration": {
+     "type": "aws_proxy",
+     "httpMethod": "POST",
+     "uri": "arn:aws:apigateway:REGION:lambda:path/2015-03-31/functions/LAMBDA_ARN/invocations"
+    }
+   }
+  }
+ }
+}
