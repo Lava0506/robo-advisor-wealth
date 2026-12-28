@@ -32,9 +32,4 @@ in the Bedrock console. AWS usage can cost money.
          --action lambda:InvokeFunction --principal lexv2.amazonaws.com \
          --source-arn arn:aws:lex:us-east-1:<ACCOUNT>:bot-alias/<BOT_ID>/<ALIAS_ID>
 
-## Limitations
-- Headlines are made-up placeholders.
-- The model uses a fixed list of today's large companies (survivorship bias); no costs or slippage.
-- SageMaker hosting and S3 storage from the Week 3 plan are not used; signals ship with the Lambda.
-- Horizon is recorded but does not change the allocation.
-- Educational project, not financial advice.
+
